@@ -6,16 +6,29 @@
 - `src/avito/features.py` — построение признаков (базовые + групповые)
 - `src/avito/train.py` — обучение финальной модели
 - `src/avito/predict.py` — предсказание и сборка `submission.csv`
+- `src/avito/pack_submission.py` — упаковка ответа в `submission-top10.txt`
 - `models/` — сохранённая модель и список признаков
-- `submission.csv` — итоговый файл
+- `data/` — исходные CSV (не входят в репозиторий из-за размера)
+- `submission.csv` — промежуточный файл с прогнозами
+- `submission-top10.txt` — упакованный ответ для отправки на платформу
+
+## Данные
+
+Перед запуском положите исходные файлы в `data/`:
+
+- `data/train.csv`
+- `data/test.csv`
+- `data/sample_submission.csv`
 
 ## Запуск
 
+Из корня проекта (используется `uv`, зависимости из `pyproject.toml` / `uv.lock`):
+
 ```bash
+uv sync
 uv run src/avito/train.py
 uv run src/avito/predict.py
-
-uv run python src/avito/pack_submission.py submission.csv --candidates data/test.csv --output submission-top10.txt
+uv run src/avito/pack_submission.py submission.csv --candidates data/test.csv --output submission-top10.txt
 ```
 
 ## Модель
@@ -31,7 +44,7 @@ TimeSplit: train дни 0–2, val дни 3–4 (12 335 выдач с позит
 
 | Модель | NDCG@10 |
 |---|---|
-| LambdaRank (baseline) | 0.2892 |
+| LambdaRank | 0.2917 |
 | pctr как скор | 0.2628 |
 | random | 0.1714 |
 
